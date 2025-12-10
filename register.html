@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реєстрація — Яценко Іван</title>
+  <link rel="stylesheet" href="./styles/style.css">
+  <script src="./scripts/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Форма реєстрації</h1>
+    <nav><a href="index.html">На головну</a></nav>
+  </header>
+
+  <main style="width:min(600px,90%);margin:auto;">
+    
+    <div id="registrationSection">
+      <form id="registerForm" class="card" novalidate>
+        
+        <label for="fullname">ПІБ:</label>
+        <input type="text" id="fullname" placeholder="Іван Іванов" aria-describedby="nameError" required>
+        <div id="nameError" class="error-message" aria-live="polite"></div>
+
+        <label for="email">Електронна пошта:</label>
+        <input type="email" id="email" placeholder="email@example.com" aria-describedby="emailError" required>
+        <div id="emailError" class="error-message" aria-live="polite"></div>
+
+        <label for="bio">Про себе:</label>
+        <textarea id="bio" rows="3" placeholder="Розкажіть про себе..."></textarea>
+
+        <label>Стать:</label>
+        <div>
+          <label><input type="radio" name="gender" value="male" checked> Чол</label>
+          <label><input type="radio" name="gender" value="female"> Жін</label>
+        </div>
+        <br>
+
+        <label for="birthdate">Дата народження:</label>
+        <input type="date" id="birthdate">
+
+        <label><input type="checkbox" id="terms" required> Погоджуюсь з умовами</label>
+        <div id="termsError" class="error-message" aria-live="polite"></div>
+
+        <button type="submit">Зареєструватися</button>
+      </form>
+    </div>
+
+    <div id="welcomeSection" class="card hidden" style="text-align: center;">
+      <h2>Вітаємо, <span id="userNameDisplay"></span>!</h2>
+      <p>Ви успішно зареєстровані.</p>
+      <p>Ваш email: <strong id="userEmailDisplay"></strong></p>
+      <br>
+      <button id="logoutBtn">Вийти (Очистити LocalStorage)</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2025 — ЛР8, DOM, події, маніпуляція та LocalStorage</small>
+  </footer>
+</body>
+</html>
